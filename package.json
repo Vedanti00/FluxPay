@@ -4,7 +4,7 @@
   "description": "FluxPay Digital Payments Platform Backend",
   "license": "ISC",
   "author": "Vedanti Sinkar",
-  "type": "commonjs",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
