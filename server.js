@@ -1,23 +1,39 @@
-import dotenv from 'dotenv';
+// Importing dependencies
+import dotenv from "dotenv";
 dotenv.config();
-import express from 'express';
-import cors from 'cors';
-import connectDB from './src/config/db.js';
-import authRoutes from './src/routes/authRoutes.js';
+import express from "express";
+import cors from "cors";
+import swaggerUi from "swagger-ui-express";
 
+// Importing custom files
+import connectDB from "./src/config/db.js";
+import authRoutes from "./src/routes/authRoutes.js";
+//import swaggerDocument from "./swagger-output.json" with { type: "json" };
+
+// Initializing Express
 const app = express();
-app.use(cors());
-connectDB();
-
 const port = process.env.PORT || 3000;
 
-app.get('/', (req, res) => {
-    res.send("FluxPay Backend is running");
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cors());
+
+// Connect to MongoDB
+connectDB();
+
+// Routes
+app.get("/", (req, res) => {
+  res.send("FluxPay Backend is running");
 });
 
 app.use("/api/auth", authRoutes);
 
+// Swagger UI
+// app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
+// Starting the server
 app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
-    console.log(`Swagger Docs available at http://localhost:${port}/api-docs`);
-})
+  console.log(`Server is running on port ${port}`);
+  console.log(`Swagger Docs available at http://localhost:${port}/api-docs`);
+});
