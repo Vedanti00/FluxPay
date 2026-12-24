@@ -1,6 +1,6 @@
 import User from "../models/User.model.js";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
+import generateToken from "../utils/generateToken.js";
 
 async function registerUser(req, res) {
   try {
@@ -42,18 +42,20 @@ async function registerUser(req, res) {
     // Save user in MongoDB
     await newUser.save();
 
+    // commenting since made separate function for generating token in utils/generateToken.js
     // Generate JWT Token
-    const generatedToken = jwt.sign(
-      { id: newUser._id }, // put MongoDB _id to normal id varibale
-      process.env.JWT_SECRET,
-      { expiresIn: "30d" },
-    );
+    // const generatedToken = jwt.sign(
+    //   { id: newUser._id }, // put MongoDB _id to normal id varibale
+    //   process.env.JWT_SECRET,
+    //   { expiresIn: "30d" },
+    // );
+    const generatedToken = generateToken(newUser._id);
 
     // Send response
     return res.status(201).json({
       success: true,
       message: "User registered successfully",
-      token: generatedToken,
+      token: generateToken(newUser._id),
       user: {
         id: newUser.id,
         name: newUser.name,
@@ -69,7 +71,7 @@ async function registerUser(req, res) {
     return res.status(500).json({
       success: false,
       message: "Internal server error",
-      error: error.message,
+      error: error.message, // do not send the entire error object to the client for security reasons in production
     });
   }
 }
