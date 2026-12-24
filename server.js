@@ -8,7 +8,7 @@ import swaggerUi from "swagger-ui-express";
 // Importing custom files
 import connectDB from "./src/config/db.js";
 import authRoutes from "./src/routes/authRoutes.js";
-//import swaggerDocument from "./swagger-output.json" with { type: "json" };
+import swaggerDocument from "./swagger-output.json" with { type: "json" };
 
 // Initializing Express
 const app = express();
@@ -30,7 +30,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 
 // Swagger UI
-// app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Starting the server
 app.listen(port, () => {

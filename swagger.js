@@ -1,17 +1,21 @@
-import swaggerAutogen from 'swagger-autogen';
+import swaggerAutogen from "swagger-autogen";
 
 const doc = {
   info: {
-    title: 'My Fluxpay API',
-    description: 'Description'
+    title: "FluxPay API Documentation",
+    description: "API documentation for FluxPay Payment Platform",
+    version: "1.0.0",
   },
-  host: 'localhost:3000'
+  host: "localhost:3000",
+  schemes: ["http"],
+  consumes: ["application/json"],
+  produces: ["application/json"],
 };
 
-const outputFile = './swagger-output.json';
-const routes = ['./path/userRoutes.js', './path/bookRoutes.js'];
+const outputFile = "./swagger-output.json";
 
-/* NOTE: If you are using the express Router, you must pass in the 'routes' only the 
-root file where the route starts, such as index.js, app.js, routes.js, etc ... */
+const endpointsFiles = ["./server.js"]; // Root file is all that is needed
 
-swaggerAutogen()(outputFile, routes, doc);
+swaggerAutogen(outputFile, endpointsFiles, doc).then(() => {
+  console.log("Swagger JSON generated!");
+});
