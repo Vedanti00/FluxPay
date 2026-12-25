@@ -1,5 +1,5 @@
-import { User, Transaction } from "../models";
-const Transaction = require("../models/Transaction");
+import User from "../models/User.model.js";
+import Transaction from "../models/Transaction.model.js";
 import bcrypt from "bcryptjs";
 
 // @desc    Add mock money to wallet from linked bank

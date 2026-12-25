@@ -8,6 +8,8 @@ import swaggerUi from "swagger-ui-express";
 // Importing custom files
 import connectDB from "./src/config/db.js";
 import authRoutes from "./src/routes/authRoutes.js";
+import transactionRoutes from "./src/routes/transactionRoutes.js"
+import walletRoutes from "./src/routes/walletRoutes.js"
 import swaggerDocument from "./swagger-output.json" with { type: "json" };
 
 // Initializing Express
@@ -28,8 +30,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/transactions", require("./src/routes/transactionRoutes.js"));
-app.use("/api/wallet", require("./src/routes/walletRoutes.js"));
+app.use("/api/transactions", transactionRoutes);
+app.use("/api/wallet", walletRoutes);
 
 // Swagger UI
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));

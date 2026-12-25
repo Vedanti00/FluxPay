@@ -1,9 +1,9 @@
-import express from 'express'
+import express from "express";
 const router = express.Router();
-import { addMoney, payBill } from require('../controllers/walletController');
-import protect from "../middleware/protect"
+import Wallet from "../controllers/wallet.controller.js";
+import protect from "../middleware/protect.js";
 
-router.post('/add-money', protect, addMoney);
-router.post('/pay-bill', protect, payBill);
+router.post("/add-money", protect, Wallet.addMoney);
+router.post("/pay-bill", protect, Wallet.payBill);
 
-export default router
+export default router;

@@ -1,5 +1,5 @@
-import Transaction from "../models/Transaction.model";
-import User from "../models/User.model";
+import Transaction from "../models/Transaction.model.js";
+import User from "../models/User.model.js";
 import bcrypt from "bcryptjs";
 
 // @desc    Send money via Phone Number OR UPI ID
@@ -104,4 +104,4 @@ const getTransactionHistory = async (req, res) => {
   }
 };
 
-module.exports = { sendMoney, getTransactionHistory };
+export default { sendMoney, getTransactionHistory };
