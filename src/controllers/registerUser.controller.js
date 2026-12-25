@@ -14,7 +14,10 @@ async function registerUser(req, res) {
       });
     }
     // User already exists
-    const existingUser = await User.findOne({ $or: [{ email }, { phone }] });
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = await User.findOne({
+      $or: [{ email: normalizedEmail }, { phone }],
+    });
 
     if (existingUser) {
       return res.status(409).json({
@@ -28,15 +31,15 @@ async function registerUser(req, res) {
 
     // take email and convert it to lowercase and trim it to remove any whitespace and then split it at the @ symbol and take the first part of the email and append @fluxpay to it to create a unique upiID for the user
     const sanitizedName = email.toLowerCase().trim();
-    const upiID = `${sanitizedName.split("@")[0]}@fluxpay`;
+    const upiId = `${sanitizedName.split("@")[0]}@fluxpay`;
 
     // Create user
     const newUser = new User({
       name,
-      email,
+      email: normalizedEmail,
       password: hashedPassword,
       phone,
-      upiID,
+      upiId,
     });
 
     // Save user in MongoDB
@@ -55,7 +58,7 @@ async function registerUser(req, res) {
     return res.status(201).json({
       success: true,
       message: "User registered successfully",
-      token: generateToken(newUser._id),
+      token: generatedToken,
       user: {
         id: newUser.id,
         name: newUser.name,
@@ -63,7 +66,7 @@ async function registerUser(req, res) {
         phone: newUser.phone,
         balance: newUser.balance,
         hasMpinSet: false,
-        upiID: newUser.upiID,
+        upiId: newUser.upiId,
       },
     });
   } catch (error) {
