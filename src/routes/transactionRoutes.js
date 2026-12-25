@@ -1,5 +1,5 @@
 import express from 'express';
-import router from 'express-router';
+const router = express.Router();
 import { sendMoney, getTransactionHistory } from require('../controllers/transaction.controller.js');
 import protect from '../middleware/protect.js';
 

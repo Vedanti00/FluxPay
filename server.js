@@ -29,9 +29,10 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/transactions", require("./src/routes/transactionRoutes.js"));
+app.use("/api/wallet", require("./src/routes/walletRoutes.js"));
 
 // Swagger UI
- app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Starting the server
 app.listen(port, () => {
